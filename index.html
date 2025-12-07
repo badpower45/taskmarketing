@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NVIDIA Brand Analysis | تحليل علامة إنفيديا</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nvidia-green: #76B900;
+            --nvidia-green-glow: rgba(118, 185, 0, 0.6);
+            --bg-dark: #000000;
+            --bg-grey: #1a1a1a;
+            --text-white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-main: 'Cairo', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* Layout & Typography */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-white);
+            text-shadow: 0 0 20px var(--nvidia-green-glow);
+            animation: glowPulse 3s infinite alternate;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+            color: var(--nvidia-green);
+            border-right: 5px solid var(--nvidia-green);
+            padding-right: 15px;
+            display: inline-block;
+        }
+
+        p {
+            font-size: clamp(1rem, 1.2vw, 1.2rem);
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+
+        /* Animations */
+        @keyframes glowPulse {
+            from {
+                text-shadow: 0 0 10px var(--nvidia-green-glow);
+            }
+
+            to {
+                text-shadow: 0 0 30px var(--nvidia-green), 0 0 10px white;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(118, 185, 0, 0.2);
+            border-color: var(--nvidia-green);
+        }
+
+        /* Header */
+        header {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            color: var(--nvidia-green);
+            font-weight: 700;
+        }
+
+        /* Section 1: Data */
+        .chart-container {
+            width: 100%;
+            height: 400px;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        #chart-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .data-table th {
+            color: var(--nvidia-green);
+            font-weight: 700;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(118, 185, 0, 0.1);
+        }
+
+        /* Section 2: Analysis Grid */
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .analysis-icon {
+            font-size: 3rem;
+            color: var(--nvidia-green);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Section 3: SWOT */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .swot-item h3 {
+            color: var(--nvidia-green);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .swot-list {
+            list-style: none;
+        }
+
+        .swot-list li {
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .swot-list li::before {
+            content: "•";
+            color: var(--nvidia-green);
+            position: absolute;
+            right: 0;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid var(--glass-border);
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Neural Network Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="reveal">
+            <h1>NVIDIA AI</h1>
+            <p class="subtitle">مستقبل الذكاء الاصطناعي بين يديك</p>
+            <p style="margin-top: 1rem; max-width: 600px;">تحليل استراتيجي لرحلة الصعود الصاروخي لعملاق التكنولوجيا</p>
+        </header>
+
+        <!-- Section 1: Data Visualization -->
+        <section id="data" class="reveal">
+            <h2>مسار العلامة التجارية (Brand Finance)</h2>
+            <div class="glass-card">
+                <div class="chart-container">
+                    <canvas id="chart-canvas"></canvas>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>السنة</th>
+                            <th>الترتيب العالمي</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2020</td>
+                            <td>87</td>
+                            <td>صعود تدريجي 📈</td>
+                        </tr>
+                        <tr>
+                            <td>2021</td>
+                            <td>58</td>
+                            <td>قفزة قوية 🚀</td>
+                        </tr>
+                        <tr>
+                            <td>2022</td>
+                            <td>46</td>
+                            <td>نمو مستمر 💪</td>
+                        </tr>
+                        <tr>
+                            <td>2023</td>
+                            <td>117</td>
+                            <td>تراجع مؤقت (أزمة الرقائق) 📉</td>
+                        </tr>
+                        <tr>
+                            <td>2024</td>
+                            <td>30</td>
+                            <td>عودة جبارة (AI Boom) 🔥</td>
+                        </tr>
+                        <tr>
+                            <td>2025</td>
+                            <td>10</td>
+                            <td>توقعات القمة (Top Tier) 👑</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 2: Analysis Grid -->
+        <section id="analysis" class="reveal">
+            <h2>التحليل الاستراتيجي</h2>
+            <div class="analysis-grid">
+                <div class="glass-card">
+                    <span class="analysis-icon">📈</span>
+                    <h3>التريند (Trend)</h3>
+                    <p>نمو أسي (Exponential Growth) غير مسبوق. الشركة قدرت تتعافى من كبوة 2023 بسرعة خيالية بفضل الرهان
+                        الصحيح على الذكاء الاصطناعي التوليدي.</p>
+                </div>
+                <div class="glass-card">
+                    <span class="analysis-icon">⚡</span>
+                    <h3>المحركات (Drivers)</h3>
+                    <p>الطلب المجنون على شرائح H100، سيطرة مراكز البيانات (Data Centers)، ونظام CUDA البيئي اللي بيخلي
+                        المنافسة شبه مستحيلة.</p>
+                </div>
+                <div class="glass-card">
+                    <span class="analysis-icon">🔮</span>
+                    <h3>المستقبل (Future)</h3>
+                    <p>هيمنة مطلقة لمدة 3-5 سنين قدام. الخطر الوحيد هو محاولات Google و Microsoft لتطوير شرائحهم الخاصة،
+                        لكن إنفيديا سابقة بخطوات.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: SWOT Analysis -->
+        <section id="swot" class="reveal">
+            <h2>تحليل SWOT</h2>
+            <div class="swot-grid">
+                <!-- Strengths -->
+                <div class="glass-card swot-item">
+                    <h3>نقاط القوة (Strengths)</h3>
+                    <ul class="swot-list">
+                        <li>احتكار سوق شرائح الـ AI بنسبة +80%.</li>
+                        <li>نظام CUDA البرمجي (Moat قوي جداً).</li>
+                        <li>قيمة سوقية تريليونية (Cash Flow عالي).</li>
+                        <li>الابتكار المستمر (Blackwell Chips).</li>
+                    </ul>
+                </div>
+                <!-- Weaknesses -->
+                <div class="glass-card swot-item">
+                    <h3>نقاط الضعف (Weaknesses)</h3>
+                    <ul class="swot-list">
+                        <li>الاعتماد الكلي على TSMC في التصنيع.</li>
+                        <li>أسعار المنتجات عالية جداً (High Barrier).</li>
+                        <li>مشاكل سلاسل الإمداد (Supply Chain).</li>
+                    </ul>
+                </div>
+                <!-- Opportunities -->
+                <div class="glass-card swot-item">
+                    <h3>الفرص (Opportunities)</h3>
+                    <ul class="swot-list">
+                        <li>التوسع في السيارات ذاتية القيادة (Automotive).</li>
+                        <li>مجال الـ Digital Twins و Omniverse.</li>
+                        <li>الذكاء الاصطناعي في الطب (Healthcare AI).</li>
+                    </ul>
+                </div>
+                <!-- Threats -->
+                <div class="glass-card swot-item">
+                    <h3>التهديدات (Threats)</h3>
+                    <ul class="swot-list">
+                        <li>المنافسة من AMD و Intel والشركات الكبرى.</li>
+                        <li>التوترات الجيوسياسية (الصين وتايوان).</li>
+                        <li>احتمالية فقاعة الـ AI (Market Bubble).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>تم التصميم والتطوير بواسطة: <strong>عبد الرحمن احمد العزبي العزبي</strong></p>
+            <p style="font-size: 0.9rem; margin-top: 5px; color: #888;">فرقة تانية نظام قديم - حاسبات وتحكم</p>
+            <p style="font-size: 0.8rem; margin-top: 15px; opacity: 0.5;">&copy; 2025 NVIDIA Brand Analysis Project</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- 1. Scroll Reveal Animation ---
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // If it's the chart section, trigger chart animation
+                    if (entry.target.id === 'data') {
+                        drawChart();
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+
+        // --- 2. Neural Network Background Animation ---
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        let particles = [];
+        let width, height;
+
+        function resizeBg() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            bgCanvas.width = width;
+            bgCanvas.height = height;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                bgCtx.beginPath();
+                bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                bgCtx.fillStyle = '#76B900';
+                bgCtx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(100, (width * height) / 15000); // Responsive count
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateBg() {
+            bgCtx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                // Draw connections
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 150) {
+                        bgCtx.beginPath();
+                        bgCtx.strokeStyle = `rgba(118, 185, 0, ${1 - distance / 150})`;
+                        bgCtx.lineWidth = 0.5;
+                        bgCtx.moveTo(particles[i].x, particles[i].y);
+                        bgCtx.lineTo(particles[j].x, particles[j].y);
+                        bgCtx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateBg);
+        }
+
+        window.addEventListener('resize', resizeBg);
+        resizeBg();
+        animateBg();
+
+
+        // --- 3. Custom Line Chart Animation ---
+        const chartCanvas = document.getElementById('chart-canvas');
+        const ctx = chartCanvas.getContext('2d');
+        let chartAnimated = false;
+
+        // Data: Year vs Rank
+        // We want Rank 1 to be at the TOP, Rank 150 at BOTTOM.
+        const dataPoints = [
+            { year: '2020', rank: 87 },
+            { year: '2021', rank: 58 },
+            { year: '2022', rank: 46 },
+            { year: '2023', rank: 117 },
+            { year: '2024', rank: 30 },
+            { year: '2025', rank: 10 }
+        ];
+
+        function drawChart() {
+            if (chartAnimated) return;
+            chartAnimated = true;
+
+            const padding = 40;
+            const chartWidth = chartCanvas.offsetWidth;
+            const chartHeight = chartCanvas.offsetHeight;
+
+            // Fix canvas resolution for sharpness
+            const dpr = window.devicePixelRatio || 1;
+            chartCanvas.width = chartWidth * dpr;
+            chartCanvas.height = chartHeight * dpr;
+            ctx.scale(dpr, dpr);
+
+            // Chart Area
+            const w = chartWidth - padding * 2;
+            const h = chartHeight - padding * 2;
+
+            // Scales
+            // Y Axis: Min Rank 0 (Top), Max Rank 130 (Bottom)
+            const maxRank = 130;
+            const minRank = 0;
+
+            function getX(index) {
+                return padding + (index / (dataPoints.length - 1)) * w;
+            }
+
+            function getY(rank) {
+                // Invert: Rank 0 is top (padding), Rank 130 is bottom (padding + h)
+                // Normalized: (rank - min) / (max - min)
+                // But we want 0 at top, so just map rank directly to Y
+                return padding + (rank / maxRank) * h;
+            }
+
+            let progress = 0;
+            const duration = 2000; // 2 seconds
+            const startTime = performance.now();
+
+            function animateLine(currentTime) {
+                const elapsed = currentTime - startTime;
+                progress = Math.min(elapsed / duration, 1);
+
+                // Easing
+                const ease = 1 - Math.pow(1 - progress, 3); // cubic out
+
+                ctx.clearRect(0, 0, chartWidth, chartHeight);
+
+                // Draw Grid
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+                ctx.lineWidth = 1;
+
+                // Horizontal lines
+                for (let i = 0; i <= 5; i++) {
+                    const y = padding + (i / 5) * h;
+                    ctx.beginPath();
+                    ctx.moveTo(padding, y);
+                    ctx.lineTo(chartWidth - padding, y);
+                    ctx.stroke();
+
+                    // Label
+                    ctx.fillStyle = '#666';
+                    ctx.font = '10px Cairo';
+                    ctx.textAlign = 'right';
+                    ctx.fillText(Math.round((i / 5) * maxRank), padding - 5, y + 3);
+                }
+
+                // Draw Line
+                ctx.beginPath();
+                ctx.strokeStyle = '#76B900';
+                ctx.lineWidth = 3;
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+
+                // We need to draw the full path up to the current progress
+                // Total length approximation is hard, so we'll just interpolate points
+
+                // Simple approach: Draw segments based on progress
+                // Or better: Draw the full path but use setLineDash to reveal it? 
+                // Let's use the point interpolation for smoother "drawing" effect
+
+                const totalSegments = dataPoints.length - 1;
+                const currentSegmentFloat = ease * totalSegments;
+                const currentSegmentIndex = Math.floor(currentSegmentFloat);
+                const segmentProgress = currentSegmentFloat - currentSegmentIndex;
+
+                if (dataPoints.length > 0) {
+                    ctx.moveTo(getX(0), getY(dataPoints[0].rank));
+
+                    for (let i = 0; i < currentSegmentIndex; i++) {
+                        ctx.lineTo(getX(i + 1), getY(dataPoints[i + 1].rank));
+                    }
+
+                    if (currentSegmentIndex < totalSegments) {
+                        const p1 = dataPoints[currentSegmentIndex];
+                        const p2 = dataPoints[currentSegmentIndex + 1];
+                        const curX = getX(currentSegmentIndex) + (getX(currentSegmentIndex + 1) - getX(currentSegmentIndex)) * segmentProgress;
+                        const curY = getY(p1.rank) + (getY(p2.rank) - getY(p1.rank)) * segmentProgress;
+                        ctx.lineTo(curX, curY);
+                    }
+                }
+                ctx.stroke();
+
+                // Draw Points & Labels (only if passed)
+                for (let i = 0; i <= currentSegmentIndex; i++) {
+                    const px = getX(i);
+                    const py = getY(dataPoints[i].rank);
+
+                    // Point
+                    ctx.beginPath();
+                    ctx.arc(px, py, 5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#000';
+                    ctx.fill();
+                    ctx.strokeStyle = '#76B900';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // Label (Year)
+                    ctx.fillStyle = '#ccc';
+                    ctx.font = '12px Cairo';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(dataPoints[i].year, px, chartHeight - 10);
+
+                    // Label (Rank)
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 14px Cairo';
+                    ctx.fillText('#' + dataPoints[i].rank, px, py - 15);
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateLine);
+                }
+            }
+            requestAnimationFrame(animateLine);
+        }
+
+    </script>
+</body>
+
+</html>
